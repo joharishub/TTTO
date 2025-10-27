@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#container {
+  text-align: center;
+  position: relative;
+}
+
+#logo {
+  width: 180px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  filter: brightness(0.8);
+}
+
+#logo:hover {
+  filter: brightness(1.4) drop-shadow(0 0 12px #fff);
+}
+
+#terminal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-align: left;
+  white-space: pre-wrap;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.fade-out {
+  animation: fadeOut 3s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; background-color: #000; }
+}
+
+.final-text {
+  font-size: 1.2rem;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 3s ease forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
