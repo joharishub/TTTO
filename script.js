@@ -4,12 +4,24 @@ const logo = document.getElementById('logo');
 const terminal = document.getElementById('terminal');
 const hum = document.getElementById('hum');
 
-window.addEventListener('load', () => {
-  hum.volume = 0.4;
-  hum.play().catch(() => {});
-});
+let humStarted = false;
 
 logo.addEventListener('click', async () => {
+  if (!humStarted) {
+    hum.volume = 0.4;
+    hum.play().catch(() => {});
+    humStarted = true;
+  }
+
+    // show red flash before shutdown
+    logo.classList.add('shutdown-flash');
+    await new Promise(resolve => setTimeout(resolve, 400));
+    logo.classList.remove('shutdown-flash');
+
+    // continue shutdown sequence
+    logo.style.pointerEvents = 'none';
+    hum.volume = 0;
+
   logo.style.pointerEvents = 'none';
   hum.volume = 0;
 
